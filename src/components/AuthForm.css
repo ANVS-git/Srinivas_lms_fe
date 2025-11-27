@@ -1,0 +1,100 @@
+/* Dimmed background overlay */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Popup container */
+.popup-content {
+  background: #ffffff;
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  animation: popupFade 0.3s ease-out;
+  position: relative;
+}
+
+/* Heading */
+.popup-content h3 {
+  text-align: center;
+  color: #333;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* Input fields and select dropdown */
+.popup-content input,
+.popup-content select {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.popup-content input:focus,
+.popup-content select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Buttons */
+.popup-content button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #007bff;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.popup-content button:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* Close button (below form) */
+.close-btn {
+  background: #dc3545;
+  margin-top: 10px;
+}
+
+.close-btn:hover {
+  background: #a71d2a;
+}
+
+/* Subtle popup animation */
+@keyframes popupFade {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .popup-content {
+    margin: 0 1rem;
+    padding: 1.5rem;
+  }
+}
